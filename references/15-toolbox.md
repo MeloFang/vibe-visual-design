@@ -10,7 +10,7 @@
 ## 1. 登记表
 
 > 数据为 2026-12-07 实测：体量、文件数均来自本机磁盘，非仓库页面自述。体量统计命令：`du -sb --exclude='.git' <path>`（不含 .git 目录）；数字均为约值。
-> 基础路径：`C:\Users\Administrator\.workbuddy\skills\<目录名>\`
+> 路径只是本机快照示例，不是技能契约。实际使用时通过宿主技能目录、项目配置或用户提供的路径探测；不要硬编码用户目录、盘符或软链接目标
 
 | # | 技能名（招呼用这个） | 目录名 | 干什么 | 体量 | 文件 | 自动触发 | 许可 |
 |---|---|---|---|---|---|---|---|
@@ -57,8 +57,10 @@ redesign-skill       → redesign-existing-projects
 
 ### 2.1 生成色阶
 
+以下路径仅为当前机器示例。执行前先找到实际脚本路径并确认文件存在；找不到时不要猜路径，改用本技能内置方法。
+
 ```bash
-python3 C:/Users/Administrator/.workbuddy/skills/refactoring-ui/scripts/generate_palette.py --base '#0f7b6c'
+python3 <实际技能目录>/refactoring-ui/scripts/generate_palette.py --base '#0f7b6c'
 python3 C:/Users/Administrator/.workbuddy/skills/refactoring-ui/scripts/generate_palette.py --grey --temperature cool
 python3 C:/Users/Administrator/.workbuddy/skills/refactoring-ui/scripts/generate_palette.py --base '#eab308' --json
 ```
@@ -75,10 +77,10 @@ python3 C:/Users/Administrator/.workbuddy/skills/refactoring-ui/scripts/generate
 ### 2.2 验对比度
 
 ```bash
-python3 .../refactoring-ui/scripts/check_contrast.py --pair '#ffffff' '#bd4d28'              # 默认按正文 4.5:1
-python3 .../refactoring-ui/scripts/check_contrast.py --pair '#6b7280' '#ffffff' --size large # 大字 3:1
-python3 .../refactoring-ui/scripts/check_contrast.py --matrix tokens.json                    # 批量查一张表
-python3 .../refactoring-ui/scripts/check_contrast.py --brightness '#eab308' '#bd4d28'        # 感知亮度
+python3 <实际技能目录>/refactoring-ui/scripts/check_contrast.py --pair '#ffffff' '#bd4d28'              # 默认按正文 4.5:1
+python3 <实际技能目录>/refactoring-ui/scripts/check_contrast.py --pair '#6b7280' '#ffffff' --size large # 大字 3:1
+python3 <实际技能目录>/refactoring-ui/scripts/check_contrast.py --matrix tokens.json                    # 批量查一张表
+python3 <实际技能目录>/refactoring-ui/scripts/check_contrast.py --brightness '#eab308' '#bd4d28'        # 感知亮度
 ```
 
 **退出码 1 = 有不达标项**，可以直接当构建门禁：把 `--matrix tokens.json` 挂进 CI，以后改色板不会再偷偷破坏对比度。
@@ -86,7 +88,7 @@ python3 .../refactoring-ui/scripts/check_contrast.py --brightness '#eab308' '#bd
 ### 2.3 导出 token
 
 ```bash
-python3 .../refactoring-ui/scripts/emit_tokens.py
+python3 <实际技能目录>/refactoring-ui/scripts/emit_tokens.py
 ```
 
 **三个脚本都是纯标准库，无需安装依赖。** 色彩理论出处：`refactoring-ui/references/05-color.md`。
@@ -97,7 +99,7 @@ python3 .../refactoring-ui/scripts/emit_tokens.py
 
 ### 3.1 `design-taste-frontend`（taste-skill）
 
-- 9 条硬规矩（图片下不放说明文字、每个视觉元素在所有断点都真的渲染、一屏一区块、左右边缘相等、hover 微动效不许删、真实照片优先、真实产品图标、技术题材才上 shader、地址只到街道和区）——**已整合进本技能 [02-laws](02-laws.md) §3**
+- 9 条生成建议（如素材使用、响应式渲染、一屏一区块、动效与题材匹配）——核心原则已整合进本技能 [02-laws](02-laws.md) §3；版权、无障碍、法务图注和真实业务信息不受演示页建议限制
 - 生意类型 6 分类决定页面结构，写在 `<html data-type>` 和 `<meta name="page-type">`——**已整合进 [00-start](00-start.md) §3**
 - 带脚本：`scripts/` 下有 `start.mjs`、`moments.mjs`、`consistency.mjs`、`gate.mjs`（Stop hook）
 - ⚠️ **39MB 是最大陷阱**：只读 `SKILL.md`，再按它的 References 一节**按需**取单个文件。绝不整体读入、绝不 `ls -R`、绝不 grep 全目录

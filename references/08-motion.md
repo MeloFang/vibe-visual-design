@@ -28,7 +28,7 @@
 | 1 | **有理由的动效** | 空间一致 / 状态 / 反馈 / 解释 / 防跳变。酷 ≠ 理由 |
 | 2 | **频率适配** | 见 §1 |
 | 3 | **响应式缓动** | 进出场 `ease-out` 或强自定义曲线；**UI 用 `ease-in` = 阻断级**（它拖住用户最关注的那一刻；退场尾巴的 ease-in 除外，见 §5）。内置 CSS 缓动太弱，用自定义 cubic-bezier |
-| 4 | **UI 元素 < 300ms** | 普通 UI 元素动效低于 300ms。**超过 300ms 只允许出现在"编排级/场景级"动效**（首屏进场、戏剧性揭示、庆祝），且必须给理由 |
+| 4 | **UI 元素 < 300ms** | 普通 UI 元素动效低于 300ms。**超过 300ms 只允许出现在"编排级/场景级"动效**（首屏进场、戏剧性揭示、庆祝），且必须给理由；错误抖动等超过 300ms 的反馈必须改短或归入编排级并说明理由 |
 | 5 | **原点物理正确** | 弹出层从**触发元素**缩放（`transform-origin` 指向触发点），不是中心。**不从 `scale(0)` 起**，从 `scale(0.9–0.97)`+opacity 起。模态框除外（保持居中） |
 | 6 | **可打断** | 高频/手势驱动的（toast、toggle、拖拽）用可从当前状态重定向的 transition 或 spring；**不用从头重放的关键帧** |
 | 7 | **只用 GPU 属性** | 只动 `transform` 和 `opacity`。动 `width/height/margin/padding/top/left` = 性能问题 |
@@ -112,10 +112,10 @@
 | 卡片进场 | `translateY(12px) + opacity 0→1`，240ms，**同屏卡片 stagger 40–60ms** | 高级 |
 | 下拉展开 | 高度动画→**改用 `grid-template-rows: 0fr→1fr`** 或 `transform` 技巧；200ms ease-out | 通用 |
 | 弹出菜单 | `scale(0.95) + opacity`，origin 指向触发器，150ms | 通用 |
-| 成功反馈 | 图标 scale 0→1 带一点 overshoot（1.05 回弹），400ms（**编排级**，低频才用） | 俏皮 |
-| 错误抖动 | `translateX ±6px` 3–4 次，300ms；**伴随 danger 边框** | 通用 |
+| 成功反馈 | 图标从 `scale(0.92)` → `scale(1.05)` → `scale(1)`，带一点 overshoot，400ms（**编排级**，低频才用；需配 reduced-motion 降级） | 俏皮 |
+| 错误反馈 | 优先使用文字说明、图标和 danger 边框；若确需抖动，`translateX ±4px` 2–3 次，180–240ms，并在 reduced-motion 下取消位移 | 通用 |
 | hover 卡片 | 抬 2px + 阴影加深一档，180ms | 通用 |
-| 图片 hover | 框内 `scale(1.02–1.03)`，`overflow: hidden`，400ms（**编排级**） | 高级 |
+| 图片 hover | 框内 `scale(1.02–1.03)`，`overflow: hidden`，180–240ms；仅在低频 Persuade 场景使用，触屏无 hover | 高级 |
 
 **stagger 错峰**：列表进场别一起动。第一个立即，往后每个 +40ms，超过 8 个的列表只动前几个（其余直接出现）。
 

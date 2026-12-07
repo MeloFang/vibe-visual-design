@@ -25,7 +25,7 @@
 
 ### A.3 平台惯例清单（踩 = P1）
 
-- **系统字体栈**（San Francisco / New York）——正文**不用品牌字体**，品牌字体只给展示型标题
+- **优先使用系统字体栈**（San Francisco / New York）以获得 Dynamic Type、可读性和平台一致性；允许自定义字体，但须验证字重、动态字号、截断/换行和对比度。品牌字体不自动等于违规
 - **标准导航**：Navigation Bar（大标题模式）、Tab Bar ≤ 5 个、底部 ToolBar
 - **返回手势**（edge swipe）不能被劫持或失效——Web 壳最常见翻车点
 - **44pt 触控目标**（强制）
@@ -87,7 +87,8 @@
 | **无布局抖动**：字体加载用 `size-adjust`/`swap` 兜底 | FOUT 可接受，CLS>0.1 不可接受 |
 | **语义标签优先于 ARIA** | `<button>` 而不是 `<div role="button">` |
 | **`lang` 属性正确** | 中文页面 `lang="zh-CN"`，屏幕阅读器读对语言 |
-| **viewport meta** | `width=device-width, initial-scale=1`；**（1）禁 `user-scalable=no`**——这是 a11y P0 违规（WCAG 2.5.4）；**（2）`touch-action: manipulation` 可禁双击缩放**——地图/画布/工具类场景允许，非 a11y 违规，视场景决定 |
+| **viewport meta** | 默认使用 `width=device-width, initial-scale=1`；不要用 `user-scalable=no` 或其他方式阻断用户放大。此处核验的是 WCAG 1.4.4/1.4.10 的文字放大与重排，不是 2.5.4 |
+| **`touch-action`** | `touch-action: manipulation` 只在确有交互理由时使用；地图、画布等场景先提供替代操作并验证缩放与键盘可用性 |
 
 ---
 
