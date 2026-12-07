@@ -1,7 +1,8 @@
-# 11 · 色彩
+# 03 · 色彩
 
-> 本文件替代已失效的 `color-expert`（空壳，见 [05-gaps.md](05-gaps.md)）。
-> 需要生成色阶和查对比度，直接调 `refactoring-ui` 的真脚本（路径见文末）。
+> **这份文件管什么**：色板结构、色阶怎么建、对比度、暗色模式、语义色。
+> **不管什么**：阴影与渐变（那是 [07-depth](07-depth.md)）；对比度的无障碍语境（那是 [09-a11y](09-a11y.md)）。
+> **脚本**：需要生成色阶和批量查对比度时，用 `refactoring-ui` 的真脚本（路径与用法见 [15-toolbox](15-toolbox.md) §2）。
 
 ---
 
@@ -17,13 +18,14 @@
 | **强调色 accent** | 1（至多 2） | 唯一的高饱和入口，每屏 1–2 处 | 用于正文 |
 
 **文本色上限 3 种**：深（正文）、中灰（次要）、浅灰（辅助/禁用）。第 4 种一定是不小心加的。
+
 **超不过就靠字重和尺寸做层级**，不要靠加第 4 个灰。
 
 ---
 
 ## 2. 怎么建一支色阶
 
-### 2.1 标准流程（Refactoring UI §5.3）
+### 2.1 标准流程
 
 ```
 ① 定 base = 500（用你真实的品牌色，不是默认调色板）
@@ -40,15 +42,7 @@
 | **色相旋转 ≤ 20–30°** | 向更亮/更暗的方向微旋（亮端偏冷、暗端偏暖常见） | 旋转过度就变成两支色 |
 | **中性阶带色温并在两端补偿** | 全站选暖或冷，不混；两端做饱和补偿避免死灰 | 灰看着"脏"，说不清哪里脏 |
 
-**用脚本，别手调**：
-
-```bash
-python3 <skills>/refactoring-ui/scripts/generate_palette.py --base '#0f7b6c'
-python3 <skills>/refactoring-ui/scripts/generate_palette.py --grey --temperature cool
-python3 <skills>/refactoring-ui/scripts/generate_palette.py --base '#eab308' --json
-```
-
-`--temperature cool|warm|neutral` 决定中性阶色温。**全项目只能一个**。
+**用脚本，别手调**（用法见 [15-toolbox](15-toolbox.md) §2.1）。脚本的 `--temperature cool|warm|neutral` 决定中性阶色温，**全项目只能一个**。
 
 ### 2.3 OKLCH（现代做法，感知均匀）
 
@@ -80,15 +74,7 @@ python3 <skills>/refactoring-ui/scripts/generate_palette.py --base '#eab308' --j
 | 图标、边框、焦点环、图表元素等非文本 | **3:1** | 也是常被漏的 |
 | 装饰性元素 | 不限 | 但一旦承载信息就适用 |
 
-**查**：
-
-```bash
-python3 <skills>/refactoring-ui/scripts/check_contrast.py --pair '#ffffff' '#bd4d28'
-python3 <skills>/refactoring-ui/scripts/check_contrast.py --pair '#6b7280' '#ffffff' --size large
-python3 <skills>/refactoring-ui/scripts/check_contrast.py --matrix tokens.json   # 批量
-```
-
-**失败返回退出码 1** → 可以直接当构建门禁，以后改色板不会偷偷破坏对比度。
+**批量门禁**：`check_contrast.py --matrix tokens.json`，**退出码 1 = 有不达标项**，可以直接挂 CI，以后改色板不会偷偷破坏对比度。
 
 ### 3.1 对比不足时的正确修法（按优先级）
 
@@ -111,7 +97,7 @@ python3 <skills>/refactoring-ui/scripts/check_contrast.py --matrix tokens.json  
 | 强调色饱和度 > 80% | 刺眼、跟中性色打架 | 压到 80% 以下，让它融进中性阶 |
 | 多个强调色 | 处处强调 = 处处不强调 | 只留一个 |
 | 暖灰冷灰混用 | 页面发脏，说不出哪不对 | 选一族，全站统一 |
-| 阴影纯黑低透明 | 灰扑扑、像发霉 | **给阴影染色**：蓝底用深蓝阴影，暖底用棕褐阴影 |
+| 阴影纯黑低透明 | 灰扑扑、像发霉 | **给阴影染色**：蓝底用深蓝阴影，暖底用棕褐阴影（[07-depth](07-depth.md) §2.1） |
 | 亮页中间插一块深块 | 像复制粘贴事故 | 要对比就用同色板稍深一档，不要跳到 `#111` |
 | 彩色底上放灰字 | 灰字在彩色上会显脏 | 同色相调暗+降饱和，或换白/黑 |
 | 渐变过于均匀 | 45° 线性渐变是最廉价的做法 | 径向、噪点叠加、网格渐变 |
@@ -122,7 +108,6 @@ python3 <skills>/refactoring-ui/scripts/check_contrast.py --matrix tokens.json  
 ## 5. 暗色模式（不是把亮色反相）
 
 > ⚠️ **最容易搞反的一条**：暗色模式**不能靠翻转明度得来**。
-> refactoring-ui §5.4 原文：**Increase saturation on dark surfaces.**
 > 因为感知上的饱和度随明度远离 50% 而**减弱**，暗表面离 50% 很远 → 只翻明度的色板出**浑浊**。
 > **暗表面要提饱和，不是降饱和。**
 
@@ -149,6 +134,8 @@ python3 <skills>/refactoring-ui/scripts/check_contrast.py --matrix tokens.json  
 
 **语义色也必须过对比度**，尤其 warning 的黄底黑字/白字。
 
+**中国市场约定**：金融/行情场景**涨红跌绿**（与欧美相反）。做行情、持仓、收益类界面时，涨跌语义色按此约定，不要照搬国际惯例。
+
 ---
 
 ## 7. 交付时怎么写色彩
@@ -167,12 +154,15 @@ python3 <skills>/refactoring-ui/scripts/check_contrast.py --matrix tokens.json  
 
 ---
 
-## 脚本路径
+## 8. 自检
 
-```
-C:\Users\Administrator\.workbuddy\skills\refactoring-ui\scripts\generate_palette.py
-C:\Users\Administrator\.workbuddy\skills\refactoring-ui\scripts\check_contrast.py
-C:\Users\Administrator\.workbuddy\skills\refactoring-ui\scripts\emit_tokens.py
-```
-
-纯标准库，无需安装依赖。理论出处：`refactoring-ui/references/05-color.md`。
+| # | 检查 |
+|---|---|
+| 1 | 色板只有四类（中性/主色/语义/强调）？ |
+| 2 | 文本色 ≤ 3 种？ |
+| 3 | 强调色只有 1 个，每屏 1–2 处？ |
+| 4 | 全站色温统一（不混暖灰冷灰）？ |
+| 5 | 对比度过门禁（正文 4.5、大字/非文本 3）？ |
+| 6 | 暗色模式提了饱和、没用纯黑、重新查过对比度？ |
+| 7 | 语义色只表示状态，没当装饰？ |
+| 8 | 主色来自真实品牌色，不是默认靛蓝？ |
