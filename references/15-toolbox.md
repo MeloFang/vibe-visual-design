@@ -9,7 +9,7 @@
 
 ## 1. 登记表
 
-> 数据为 2026-12-07 实测：体量、文件数均来自本机磁盘，非仓库页面自述。
+> 数据为 2026-12-07 实测：体量、文件数均来自本机磁盘，非仓库页面自述。体量统计命令：`du -sb --exclude='.git' <path>`（不含 .git 目录）；数字均为约值。
 > 基础路径：`C:\Users\Administrator\.workbuddy\skills\<目录名>\`
 
 | # | 技能名（招呼用这个） | 目录名 | 干什么 | 体量 | 文件 | 自动触发 | 许可 |
@@ -24,8 +24,8 @@
 | 8 | `review-animations` | `review-animations` | 动效专审（强制 findings table + verdict） | 28KB | 3 | ❌ 需点名 | MIT |
 | 9 | `industrial-brutalist-ui` | `brutalist-skill` | 风格预设（两个原型） | 16KB | 2 | ❌ 需点名 | MIT |
 | 10 | `minimalist-ui` | `minimalist-skill` | 风格预设 | 16KB | 2 | ❌ 需点名 | MIT |
-| 11 | `design-brief` | `design-brief` | 8 维简报框架 | 16KB | 1 | ❌ 需点名 | ⚠️ 未附 LICENSE |
-| 12 | `color-expert` | `color-expert` | ⚠️ **空壳，不可用** | 4KB | 1 | ❌ 需点名 | ⚠️ 空壳 |
+| 11 | `design-brief` | `design-brief` | 8 维简报框架 ⚠️ 仅框架可用，`design-systems/` 目录缺失（见 §4.2） | 16KB | 1 | ❌ 需点名 | ⚠️ 未附 LICENSE |
+| 12 | `color-expert` | `color-expert` | ⛔ **不可调用**（空壳，见 §4.1） | 4KB | 1 | ❌ 需点名 | ⚠️ 空壳 |
 | 13 | `redesign-existing-projects` | `redesign-skill` | 存量升级：Scan → Diagnose → Fix + 7 步施工优先级 | 20KB | 2 | ❌ 需点名 | MIT |
 
 ### 1.1 目录名 ≠ 技能名（最容易踩）

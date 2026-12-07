@@ -87,7 +87,7 @@
 | **无布局抖动**：字体加载用 `size-adjust`/`swap` 兜底 | FOUT 可接受，CLS>0.1 不可接受 |
 | **语义标签优先于 ARIA** | `<button>` 而不是 `<div role="button">` |
 | **`lang` 属性正确** | 中文页面 `lang="zh-CN"`，屏幕阅读器读对语言 |
-| **viewport meta** | `width=device-width, initial-scale=1`；**禁手动缩放**（a11y 违规） |
+| **viewport meta** | `width=device-width, initial-scale=1`；**（1）禁 `user-scalable=no`**——这是 a11y P0 违规（WCAG 2.5.4）；**（2）`touch-action: manipulation` 可禁双击缩放**——地图/画布/工具类场景允许，非 a11y 违规，视场景决定 |
 
 ---
 
