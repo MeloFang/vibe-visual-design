@@ -52,22 +52,25 @@ vibe-visual-design/
 │                                Intent 分流 / 交付契约 / 收口自检 / 绝对禁令
 └── references/
     ├── 00-start.md              开工定标：五轴判据、默认值表、提问脚本、
-    │                            开工卡、DESIGN.md 骨架
+    │                            开工卡、DESIGN.md 骨架、模糊词→术语、
+    │                            生成式组件库契约
     ├── 01-structure.md          结构与状态：这块屏只干一件事、页面骨架、
     │                            导航、内容优先级、状态枚举与转移
     ├── 02-laws.md               设计法则：五条公理 + 十二定律 + 绝对禁令 +
     │                            "说不上哪里不对"诊断表
     ├── 03-color.md              色彩：色板结构、色阶、对比度、暗色模式、语义色
-    ├── 04-type.md               排版：选字、字号阶、字重层级、行宽、字距
+    ├── 04-type.md               排版：选字、字号阶、字重层级、行宽、字距、衬线边界
     ├── 05-space.md              空间：间距阶、组间>组内、容器网格、断点、节奏
-    ├── 06-component.md          组件与素材：控件规格、四态视觉、图标、图片纪律
+    ├── 06-component.md          组件与素材：控件规格、四态视觉、图标、图片纪律、
+    │                            生成式组件契约
     ├── 07-depth.md              深度：光的模型、染色阴影、边框、渐变、噪点、z-index
     ├── 08-motion.md             动效：频率判定、十条硬标准、时长/缓动表、配方
     ├── 09-a11y.md               无障碍：对比度、键盘、语义、不靠色传意、触控
-    ├── 10-platform.md           平台与落地：Apple HIG、Web 工程规范、i18n、Tailwind
-    ├── 11-style.md              风格档案：高级极简 / 工业粗野 / Kind 默认推论
-    ├── 12-data-viz.md           图表：系列配色、轴与网格、第二编码、四态、响应式
-    ├── 13-anti-slop.md          反 AI 味：十二指纹、文案纪律、结构空虚检查
+    ├── 10-platform.md           平台与落地：Apple HIG、Web 工程规范、i18n、Tailwind、dvh
+    ├── 11-style.md              风格档案：高级极简 / 工业粗野 / Kind 推论 / 品味刻度盘
+    ├── 12-data-viz.md           图表：系列配色、轴与网格、第二编码、四态、响应式、
+    │                            数据可追溯
+    ├── 13-anti-slop.md          反 AI 味：二十二个指纹、文案纪律、结构空虚检查
     ├── 14-review.md             验收：三审分工、P0–P3 分级、固定输出格式、判例集
     └── 15-toolbox.md            工具箱：13 个第三方技能登记、真脚本、缺口降级
 ```
@@ -149,7 +152,8 @@ git clone ssh://git@ssh.github.com:443/MeloFang/vibe-visual-design.git \
 | 版本 | commit | 形态 |
 |---|---|---|
 | **v2** | `fa04e9f` | 自足主体：16 个按工序编号的 references，外部技能降级为可选增强 |
-| **v2.2** | 工作树修订 | 吸收 Stitch Design Skills 与 OpenUI 的设计判断规则：品味刻度盘、补充指纹、语义化 DESIGN.md、生成式组件库契约、数据可追溯 |
+| **v3** | 工作树修订 | 全量融合 v2.1/v2.2 增量：指纹并表（22 项）、刻度盘入位、去补丁标注与 OpenUI 专有 API 名，全文按单一事实来源重写为统一整体 |
+| **v2.2** | `03c3ed2` | 吸收 Stitch Design Skills 与 OpenUI 的设计判断规则：品味刻度盘、补充指纹、语义化 DESIGN.md、生成式组件库契约、数据可追溯 |
 | **v2.1** | 工作树修订 | 增加 Intent 分流、WCAG/平台适用性、证据分级、reduced-motion 和跨环境路径规则 |
 | v1 | `7281f4a` | 13 个外部技能的调度器（20 个 references，两层割裂） |
 

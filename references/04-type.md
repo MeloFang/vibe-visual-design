@@ -20,7 +20,7 @@
 - **中文字重坑**：中文 500 与 400 视觉差极小，中文层级靠 **600 以上字重 + 字号 + 颜色**，不要指望 500。
 - **中英混排**：中文正文给 `letter-spacing: 0`（默认合适），**不要**给中文加正字距（会散）。
 
-**衬线体的边界**（原表"编辑风 serif"的补充，来自 Stitch taste-design）：
+**衬线体的边界**（"编辑风 serif"一行的完整规则）：
 
 - **通用衬线禁入**：`Times New Roman`、`Georgia`、`Garamond`、`Palatino` 以及浏览器默认 serif 栈——它们是"没做字体决定"的另一种默认，和 Inter 同类。
 - 确需衬线（Read 模式 / 编辑题材）时，只用有辨识度的现代衬线：`Fraunces`、`Instrument Serif`、`Editorial New`、`Gambarino`。

@@ -163,7 +163,7 @@ description: |
 | 5 | 我说清楚哪些没验证了吗？ | 隐瞒 |
 | 6 | 这屏只干一件事，答得出来吗？ | 结构没定 |
 | 7 | 异步界面的五态齐吗？ | 半成品 |
-| 8 | 十二指纹 + 补充指纹（§2.1）过了一遍吗？ | 一眼假 |
+| 8 | 二十二个 AI 指纹过了一遍吗？ | 一眼假 |
 
 ---
 
@@ -203,7 +203,7 @@ description: |
 | [10-platform.md](references/10-platform.md) | Apple HIG 与五镜头、Web 工程规范、桌面约定、i18n/长文案、Tailwind v3/v4 落地；`100dvh` 规则 |
 | [11-style.md](references/11-style.md) | 风格档案：高级极简 / 工业粗野（两原型）/ Kind 默认推论；风格互斥；品味刻度盘 |
 | [12-data-viz.md](references/12-data-viz.md) | **做图表时**：系列配色、轴与网格、图例、四态、响应式、第二编码、数据可追溯；选型只指路 |
-| [13-anti-slop.md](references/13-anti-slop.md) | **写完必查**：十二 AI 指纹 + 补充指纹、文案纪律、结构性空虚检查、5 分钟反 AI 味测试 |
+| [13-anti-slop.md](references/13-anti-slop.md) | **写完必查**：二十二个 AI 指纹、文案纪律、结构性空虚检查、5 分钟反 AI 味测试 |
 | [14-review.md](references/14-review.md) | **验收时**：三审分工、统一分级 P0–P3、固定输出格式、审计纪律、不该报的五类、判例集 |
 | [15-toolbox.md](references/15-toolbox.md) | **想借外部力量时**：13 个第三方技能登记表、真实体量与读取策略、已知缺口与降级方案、调用注意事项 |
 
