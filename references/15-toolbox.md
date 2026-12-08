@@ -42,14 +42,14 @@ redesign-skill       → redesign-existing-projects
 
 ### 1.2 存储形态
 
-5 个是实体目录（taste-skill、oil-ui、motion-design、refactoring-ui、apple-design-skill）；
-**8 个是软链接指向 `E:\Obsidian\AgentSkills\<同名>`**（impeccable、web-design-guidelines、review-animations、brutalist-skill、minimalist-skill、design-brief、color-expert、redesign-skill）。
+**13 个技能的真身全部在 `E:\Obsidian\AgentSkills\`**（2026-12-08 统一技能中心方案后的实测状态）；本机各宿主技能目录（`~/.workbuddy/skills/` 等）里看到的同名条目全是**软链接**指向 E 盘，不是实体目录。
 
 **影响**：
 
-- E 盘拔了 / 盘符变了 → 这 8 个全部失效。**本技能不依赖它们，所以不影响交付。**
+- E 盘拔了 / 盘符变了 → **13 个全部失效**（不是部分）。**本技能不依赖它们，所以不影响交付。**
 - `find` 默认**不跟随**软链接，会报 0 个文件。要用 `find -L` 或 `readlink -f`。
 - 想"升级"它们要小心：`readlink -f` 拿到真实路径再操作，别在软链接上直接写。
+- 宿主重新安装/更新某个技能时，可能把它重建为真目录——跑一遍技能库同步脚本即可回写 E 盘并重挂软链。
 
 ---
 
@@ -166,7 +166,7 @@ python3 <实际技能目录>/refactoring-ui/scripts/emit_tokens.py
 
 | 项 | 实况 |
 |---|---|
-| 磁盘占用 | **4.0KB / 1 个文件** |
+| 磁盘占用 | **4KB（1 个文件，实际内容 1.4KB）** |
 | 文件内容 | 44 行，正文是"这是一个目录登记条目……要完整资产请去装上游" |
 | 自称能力 | 286K 字参考资料：OKLCH/OKLAB、调色板生成、对比度、色彩命名、颜料混合、色彩理论史 |
 | 实际资产 | **0**。没有 `references/`，没有脚本，没有任何素材 |
@@ -180,7 +180,7 @@ python3 <实际技能目录>/refactoring-ui/scripts/emit_tokens.py
 2. **需要现代色域时手写 OKLCH**——要点见 [03-color](03-color.md) §2.3
 3. **只要"好看且能过对比度"**——读 `refactoring-ui/references/05-color.md`（覆盖 color-expert 承诺的约 60%）
 
-**明确告诉用户**：「color-expert 那个技能只剩一个 1.4KB 的目录说明，286K 字的参考资料没装下来，用不了。色彩我改用 refactoring-ui 的调色脚本，需要 OKLCH 我手写。要真正装上得从 `github.com/meodai/skill.color-expert` 单独拉一次。」
+**明确告诉用户**：「color-expert 那个技能只剩一个 1.4KB 的目录说明（磁盘占用 4KB），286K 字的参考资料没装下来，用不了。色彩我改用 refactoring-ui 的调色脚本，需要 OKLCH 我手写。要真正装上得从 `github.com/meodai/skill.color-expert` 单独拉一次。」
 
 ### 4.2 `design-brief` 资产缺失
 

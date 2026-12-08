@@ -197,19 +197,19 @@ description: |
 | [03-color.md](references/03-color.md) | 建色板、色阶、对比度、暗色模式、语义色、OKLCH |
 | [04-type.md](references/04-type.md) | 选字、字号阶、字重层级、行宽、字距、数字排版；衬线体边界 |
 | [05-space.md](references/05-space.md) | 间距阶、组间>组内、容器与网格、断点、区块节奏、对齐 |
-| [06-component.md](references/06-component.md) | 按钮/输入框/卡片/表格规格、四态视觉、导航页脚、图标、图片与素材；生成式组件的兼容契约 |
+| [06-component.md](references/06-component.md) | 按钮/输入框/卡片/表格规格、状态视觉、导航页脚、图标、图片与素材；生成式组件的兼容契约 |
 | [07-depth.md](references/07-depth.md) | 光的模型、染色阴影与层级、边框、渐变、噪点、z-index 命名阶、暗色反转 |
 | [08-motion.md](references/08-motion.md) | 频率判定、十条硬标准、时长/缓动表、常用配方、性格映射 |
 | [09-a11y.md](references/09-a11y.md) | 对比度、键盘、语义结构、不靠色传意、触控热区、reduced-motion、快速审计法 |
 | [10-platform.md](references/10-platform.md) | Apple HIG 与五镜头、Web 工程规范、桌面约定、i18n/长文案、Tailwind v3/v4 落地；`100dvh` 规则 |
 | [11-style.md](references/11-style.md) | 风格档案：高级极简 / 工业粗野（两原型）/ Kind 默认推论；风格互斥；品味刻度盘 |
-| [12-data-viz.md](references/12-data-viz.md) | **做图表时**：系列配色、轴与网格、图例、四态、响应式、第二编码、数据可追溯；选型只指路 |
+| [12-data-viz.md](references/12-data-viz.md) | **做图表时**：系列配色、轴与网格、图例、图表状态（枚举口径见 01）、响应式、第二编码、数据可追溯；选型只指路 |
 | [13-anti-slop.md](references/13-anti-slop.md) | **写完必查**：二十二个 AI 指纹、文案纪律、结构性空虚检查、5 分钟反 AI 味测试 |
 | [14-review.md](references/14-review.md) | **验收时**：三审分工、统一分级 P0–P3、固定输出格式、审计纪律、不该报的五类、判例集 |
 | [15-toolbox.md](references/15-toolbox.md) | **想借外部力量时**：13 个第三方技能登记表、真实体量与读取策略、已知缺口与降级方案、调用注意事项 |
 
 **最小读取集**：
 - 常规造页：`00-start` → `01-structure` → `02-laws` → `09-a11y` → 按需取 `03`–`08` → `13-anti-slop` → `14-review`
-- 只审：按范围读取 `02-laws` + `09-a11y` + `10-platform`（平台相关时）+ `14-review`
+- 只审：按范围读取 `02-laws` + `09-a11y` + `13-anti-slop` + `10-platform`（平台相关时）+ `14-review`
 - 动效：`08-motion` + `09-a11y`；实现和只审按 Intent 分开
 - 只解释/信息架构/小改：只读对应文件，不启动完整流程

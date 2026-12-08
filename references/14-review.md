@@ -13,7 +13,7 @@
 | 审 | 问题 | 依据 | 产出形态 |
 |---|---|---|---|
 | **一审 · 设计质量** | 这个设计**对不对**？ | [02-laws](02-laws.md) 定律 + [05-space](05-space.md) + [04-type](04-type.md) + [13-anti-slop](13-anti-slop.md) | What-Why-Fix + P0/P1 分级 |
-| **二审 · 工程与可及性** | 代码**合不合规**？ | [09-a11y](09-a11y.md) + [10-platform](10-platform.md) + [06-component](06-component.md) 四态 | `file:line` 清单 |
+| **二审 · 工程与可及性** | 代码**合不合规**？ | [09-a11y](09-a11y.md) + [10-platform](10-platform.md) + [06-component](06-component.md) 状态视觉 | `file:line` 清单 |
 | **三审 · 动效**（仅当有动效） | 动效**该不该动、怎么动**？ | [08-motion](08-motion.md) 十条硬标准 | findings table + verdict |
 
 **平台特化**：Apple 平台把一审换成 [10-platform](10-platform.md) §A.4 的五镜头（无障碍 → 平台惯例 → 视觉工艺 → 交互 → 内容文案），顺序不能改。
@@ -169,7 +169,7 @@
 
 ### 判例 2 · "每页一个记忆点" vs Operate
 
-**撞车**：生成纪律要求每页有一个记忆点；但 Mode 是 Operate（后台）。
+**撞车**：[08-motion](08-motion.md) §8 要求长页有 1–2 个"记忆点时刻"；但 Mode 是 Operate（后台）。
 
 **判**：裁决 5（单一事实来源）+ Mode 语义。**保留"记忆点"这个意图，改写它的形态。**
 
