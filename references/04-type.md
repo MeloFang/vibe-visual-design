@@ -20,6 +20,13 @@
 - **中文字重坑**：中文 500 与 400 视觉差极小，中文层级靠 **600 以上字重 + 字号 + 颜色**，不要指望 500。
 - **中英混排**：中文正文给 `letter-spacing: 0`（默认合适），**不要**给中文加正字距（会散）。
 
+**衬线体的边界**（原表"编辑风 serif"的补充，来自 Stitch taste-design）：
+
+- **通用衬线禁入**：`Times New Roman`、`Georgia`、`Garamond`、`Palatino` 以及浏览器默认 serif 栈——它们是"没做字体决定"的另一种默认，和 Inter 同类。
+- 确需衬线（Read 模式 / 编辑题材）时，只用有辨识度的现代衬线：`Fraunces`、`Instrument Serif`、`Editorial New`、`Gambarino`。
+- **仪表盘与软件界面（Operate）永不用衬线**，不论题材。数据密集界面只用 sans（`Geist` + `Geist Mono` 或 `Satoshi` + `JetBrains Mono`）。
+- **高密度（Density > 7）时所有数字走等宽**，不只是 `tabular-nums`。
+
 ---
 
 ## 2. 字号阶（一张表定死，不许出现表外值）
@@ -125,3 +132,5 @@
 | 9 | 字体不是 Inter 三巨头？ | 一秒 AI 味 |
 | 10 | 显示字体与正文不同族？ | 加大加粗也平 |
 | 11 | 一屏同屏字号档 ≤ 4？ | 满屏大小字打架 |
+| 12 | 没用通用衬线字体 / Operate 界面没用衬线？ | 默认 serif 栈=没做字体决定 |
+| 13 | 高密度界面数字走等宽？ | 刷新时列抖动 |

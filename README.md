@@ -86,6 +86,23 @@ vibe-visual-design/
 
 ---
 
+## 知识来源与吸收声明
+
+v2.2 从两个开源项目吸收了**设计判断类**规则，按本技能的单一事实来源原则拆进既有章节，没有新增独立文件：
+
+| 来源 | 许可 | 吸收了什么 | 落在哪 |
+|---|---|---|---|
+| [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills)（`taste-design` / `design-md` / `extract-design-md` / `enhance-prompt` / `generate-design`） | Apache-2.0 | 品味刻度盘、衬线边界、语义化 DESIGN.md 写法、源码反推 DESIGN.md、模糊词→精确术语、补充 AI 指纹、`100dvh`、标题内嵌图 | `00` `02` `04` `06` `10` `11` `13` |
+| [`thesysdev/skills`（openui）](https://github.com/thesysdev/skills) | 见上游仓库 LICENSE | 组件库双消费者契约、描述写"何时用"、prop 只增不改、两端同一份 spec、提示词卫生、数字不进提示词、数据来源可追溯 | `00` `02` `06` `12` |
+
+**吸收原则**：
+
+- 只取**跨框架的设计判断**，不搬 API、npm 命令、框架特定的组件语法——那些是工具用法，不是设计知识。
+- 与既有规范冲突时按本技能裁决顺序处理，并在落点写明取舍（如 `100dvh` 覆盖 `100vh`、Density 刻度与 Airy/Balanced/Dense 对齐）。
+- 诚信红线、无障碍、平台规范**不因"创意度调高"而放松**。
+
+---
+
 ## 最小读取集
 
 常规造页只需要这几个：
@@ -132,6 +149,7 @@ git clone ssh://git@ssh.github.com:443/MeloFang/vibe-visual-design.git \
 | 版本 | commit | 形态 |
 |---|---|---|
 | **v2** | `fa04e9f` | 自足主体：16 个按工序编号的 references，外部技能降级为可选增强 |
+| **v2.2** | 工作树修订 | 吸收 Stitch Design Skills 与 OpenUI 的设计判断规则：品味刻度盘、补充指纹、语义化 DESIGN.md、生成式组件库契约、数据可追溯 |
 | **v2.1** | 工作树修订 | 增加 Intent 分流、WCAG/平台适用性、证据分级、reduced-motion 和跨环境路径规则 |
 | v1 | `7281f4a` | 13 个外部技能的调度器（20 个 references，两层割裂） |
 
