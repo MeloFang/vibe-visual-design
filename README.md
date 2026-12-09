@@ -138,6 +138,8 @@ git clone ssh://git@ssh.github.com:443/MeloFang/vibe-visual-design.git \
 
 或直接把整个目录放进 `~/.workbuddy/skills/`。
 
+**其他 agent**：本技能是通用 skill 格式（`SKILL.md` + `references/`，frontmatter 含 name/description/触发词），不绑定 WorkBuddy——任何支持这一约定的 agent（Claude Code、Codex、dsh、MiniMax 等）把自己的技能目录指过来即可用，例如放进 `~/.agents/skills/`。
+
 **可选**：本技能不需要任何外部依赖。若想用 `references/15-toolbox.md` 里提到的色阶生成与对比度门禁脚本，需另装 `refactoring-ui`（纯标准库，无需 pip 依赖）。不装不影响任何交付。
 
 ---
